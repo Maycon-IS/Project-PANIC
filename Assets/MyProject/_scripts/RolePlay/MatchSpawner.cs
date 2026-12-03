@@ -51,15 +51,32 @@ public class MatchSpawner : MonoBehaviour
         }
 
         if (selectedSkin == null ||
-            string.IsNullOrEmpty(selectedSkin.skinID))
+            string.IsNullOrEmpty(selectedSkin.skinID) ||
+            selectedSkin.animatorController == null)
         {
-            Debug.LogError("Skin selecionada inválida.");
+            Debug.LogError("Skin selecionada invalida.");
             return false;
         }
 
         if (playerPrefab == null || aiPrefab == null)
         {
             Debug.LogError("Prefabs não configurados.");
+            return false;
+        }
+
+        if (playerPrefab.GetComponent<SkinManager>() == null ||
+            aiPrefab.GetComponent<SkinManager>() == null)
+        {
+            Debug.LogError("Prefab sem SkinManager.");
+            return false;
+        }
+
+        if (aiAmount > GetMaxAIAmount(selectedSkin))
+        {
+            Debug.LogError(
+                "Quantidade de skins ou spawns insuficiente."
+            );
+
             return false;
         }
 
@@ -70,9 +87,9 @@ public class MatchSpawner : MonoBehaviour
             return false;
         }
 
-        foreach (Transform point in spawnPoints)
+        for (int i = 0; i <= aiAmount; i++)
         {
-            if (point == null)
+            if (spawnPoints[i] == null)
             {
                 Debug.LogError("Existe um spawn vazio.");
                 return false;
@@ -127,19 +144,62 @@ public class MatchSpawner : MonoBehaviour
         HashSet<string> usedIDs =
             new HashSet<string>();
 
-        usedIDs.Add(selectedSkin.skinID);
+        if (selectedSkin != null)
+            usedIDs.Add(selectedSkin.skinID);
+
+        if (availableSkins == null)
+            return result;
 
         foreach (CharacterSkin skin in availableSkins)
         {
             if (skin == null ||
-                string.IsNullOrEmpty(skin.skinID))
+                string.IsNullOrEmpty(skin.skinID) ||
+                skin.animatorController == null)
+            {
                 continue;
+            }
 
             if (usedIDs.Add(skin.skinID))
                 result.Add(skin);
         }
 
         return result;
+    }
+
+    public int GetMaxAIAmount(
+    CharacterSkin selectedSkin)
+    {
+        if (selectedSkin == null ||
+            string.IsNullOrEmpty(selectedSkin.skinID) ||
+            selectedSkin.animatorController == null)
+        {
+            return 0;
+        }
+
+        int skinsCount =
+            GetAvailableSkins(selectedSkin).Count;
+
+        int validSpawnPoints = 0;
+
+        if (spawnPoints != null)
+        {
+            foreach (Transform point in spawnPoints)
+            {
+                if (point == null)
+                    break;
+
+                validSpawnPoints++;
+            }
+        }
+
+        // Reserva um ponto para o jogador humano.
+        int spawnLimit =
+            Mathf.Max(0, validSpawnPoints - 1);
+
+        return Mathf.Min(
+            6,
+            Mathf.Min(skinsCount, spawnLimit)
+        );
     }
 
     private IEnumerator SpawnAndStart(
@@ -219,15 +279,19 @@ public class MatchSpawner : MonoBehaviour
         GameObject character,
         CharacterSkin skin)
     {
-        BombCarrier carrier =
-            character.GetComponent<BombCarrier>();
+        SkinManager skinManager =
+            character.GetComponent<SkinManager>();
 
-        if (carrier == null)
+        if (skinManager == null)
+        {
+            Debug.LogError(
+                character.name + " esta sem SkinManager.",
+                character
+            );
+
             return;
+        }
 
-        carrier.SetAppearance(
-            skin.characterSprite,
-            skin.characterColor
-        );
+        skinManager.ApplySkin(skin);
     }
 }

@@ -1,13 +1,14 @@
-
+ï»¿
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class OfflineLobbyController : MonoBehaviour
 {
-    [Header("Painéis")]
+    [Header("Painais")]
     [SerializeField] private GameObject lobbyPanel;
     [SerializeField] private GameObject gameplayHUD;
 
@@ -19,13 +20,21 @@ public class OfflineLobbyController : MonoBehaviour
     [SerializeField] private int maxAI = 8;
     [SerializeField] private TMP_Text aiAmountText;
 
-    [Header("Seleção de Skin")]
+    [Header("Selecao de Skin")]
     [SerializeField] private List<CharacterSkin> skins;
     [SerializeField] private Image characterPreview;
     [SerializeField] private TMP_Text skinNameText;
 
-    [Header("Botões")]
+    [Header("Grade de Skins")]
+    [SerializeField] private Transform skinGrid;
+    [SerializeField] private SkinCardUI skinCardPrefab;
+
+    private List<SkinCardUI> skinCards = new List<SkinCardUI>();
+
+    [Header("Botoes")]
     [SerializeField] private Button startGameButton;
+    [SerializeField] private Button increaseAIButton;
+    [SerializeField] private Button decreaseAIButton;
 
     [Header("Cena do Menu")]
     [SerializeField] private string menuScene = "Menu";
@@ -50,6 +59,8 @@ public class OfflineLobbyController : MonoBehaviour
         if (gameplayHUD != null)
             gameplayHUD.SetActive(false);
 
+        GenerateSkinCards();
+
         UpdateAIText();
         UpdateSkinPreview();
     }
@@ -64,6 +75,7 @@ public class OfflineLobbyController : MonoBehaviour
             maxAI
         );
 
+        ClearButtonSelection();
         UpdateAIText();
     }
 
@@ -77,6 +89,7 @@ public class OfflineLobbyController : MonoBehaviour
             maxAI
         );
 
+        ClearButtonSelection();
         UpdateAIText();
     }
 
@@ -87,7 +100,8 @@ public class OfflineLobbyController : MonoBehaviour
 
         selectedSkinIndex =
             (selectedSkinIndex + 1) % skins.Count;
-
+        
+        ClearButtonSelection();
         UpdateSkinPreview();
     }
 
@@ -100,6 +114,7 @@ public class OfflineLobbyController : MonoBehaviour
             (selectedSkinIndex - 1 + skins.Count)
             % skins.Count;
 
+        ClearButtonSelection();
         UpdateSkinPreview();
     }
 
@@ -107,6 +122,14 @@ public class OfflineLobbyController : MonoBehaviour
     {
         if (aiAmountText != null)
             aiAmountText.text = aiAmount.ToString();
+
+        if (increaseAIButton != null)
+            increaseAIButton.interactable =
+                !isStarting && aiAmount < maxAI;
+
+        if (decreaseAIButton != null)
+            decreaseAIButton.interactable =
+                !isStarting && aiAmount > minAI;
     }
 
     private void UpdateSkinPreview()
@@ -127,6 +150,74 @@ public class OfflineLobbyController : MonoBehaviour
 
         if (skinNameText != null)
             skinNameText.text = skin.skinName;
+
+        UpdateSkinSelection();
+    }
+
+    public void SelectSkin(int index)
+    {
+        if (isStarting)
+            return;
+
+        if (index < 0 || index >= skins.Count)
+            return;
+
+        if (skins[index] == null)
+            return;
+
+        selectedSkinIndex = index;
+
+        
+        UpdateSkinPreview();
+    }
+
+    private void UpdateSkinSelection()
+    {
+        int cardIndex = 0;
+
+        for (int i = 0; i < skins.Count; i++)
+        {
+            if (skins[i] == null)
+                continue;
+
+            if (cardIndex >= skinCards.Count)
+                break;
+
+            skinCards[cardIndex].SetSelected(
+                i == selectedSkinIndex
+            );
+
+            cardIndex++;
+        }
+    }
+
+    private void GenerateSkinCards()
+    {
+        if (skinGrid == null || skinCardPrefab == null)
+        {
+            Debug.LogError("SkinGrid nao configurado.");
+            return;
+        }
+
+        foreach (Transform child in skinGrid)
+            Destroy(child.gameObject);
+
+        skinCards.Clear();
+
+        for (int i = 0; i < skins.Count; i++)
+        {
+            if (skins[i] == null)
+                continue;
+
+            SkinCardUI card = Instantiate(
+                skinCardPrefab,
+                skinGrid
+            );
+
+            card.Setup(skins[i], i, this);
+
+            skinCards.Add(card);
+        }
     }
 
     public void StartGame()
@@ -146,13 +237,13 @@ public class OfflineLobbyController : MonoBehaviour
 
         if (selectedSkin == null)
         {
-            Debug.LogError("Skin inválida.");
+            Debug.LogError("Skin invï¿½lida.");
             return;
         }
 
         if (matchSpawner == null)
         {
-            Debug.LogError("MatchSpawner não configurado.");
+            Debug.LogError("MatchSpawner nï¿½o configurado.");
             return;
         }
 
@@ -169,6 +260,8 @@ public class OfflineLobbyController : MonoBehaviour
             if (startGameButton != null)
                 startGameButton.interactable = false;
         }
+
+        ClearButtonSelection();
     }
 
     private void HandleMatchInitialized(bool success)
@@ -178,7 +271,7 @@ public class OfflineLobbyController : MonoBehaviour
         if (!success)
         {
             Debug.LogError(
-                "Não foi possível iniciar a partida."
+                "Nï¿½o foi possï¿½vel iniciar a partida."
             );
 
             if (startGameButton != null)
@@ -194,6 +287,15 @@ public class OfflineLobbyController : MonoBehaviour
             lobbyPanel.SetActive(false);
     }
 
+
+    private void ClearButtonSelection()
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
     public void BackToMenu()
     {
         if (isStarting)
@@ -201,5 +303,7 @@ public class OfflineLobbyController : MonoBehaviour
 
         Time.timeScale = 1f;
         SceneManager.LoadScene(menuScene);
+
+        ClearButtonSelection();
     }
 }

@@ -24,6 +24,8 @@ public class GameplayUIController : MonoBehaviour
     [SerializeField] private string menuScene = "Menu";
     [SerializeField] private string lobbyScene = "LobbyOff";
 
+    [SerializeField] private GameObject rain;
+
     private bool isPaused;
     private bool isShowingResults;
 
@@ -55,6 +57,8 @@ public class GameplayUIController : MonoBehaviour
         SetPanel(pausePanel, false);
         SetPanel(eliminationPrompt, false);
         SetPanel(resultsPanel, false);
+
+        rain.SetActive(true);
     }
 
     private void Update()

@@ -56,5 +56,6 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Project-PANIC.sln"
+    "dotnet.defaultSolution": "Project-PANIC.sln",
+    "FSharp.suggestGitignore": false
 }

@@ -17,3 +17,4 @@ MonoBehaviour:
   characterSprite: {fileID: -1202778548, guid: 8541c86fbbf78bd48b4b2f98256f20f6, type: 3}
   characterColor: {r: 1, g: 1, b: 1, a: 1}
   animatorController: {fileID: 9100000, guid: 4e15012419a00f0478128b45d61c70aa, type: 2}
+  bodySettings: []
