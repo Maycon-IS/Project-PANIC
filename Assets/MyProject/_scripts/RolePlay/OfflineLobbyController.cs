@@ -333,6 +333,9 @@ public class OfflineLobbyController : MonoBehaviour
             UpdateAIText();
         }
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = false;
+        
         ClearButtonSelection();
     }
 

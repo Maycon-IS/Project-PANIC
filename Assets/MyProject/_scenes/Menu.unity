@@ -306,8 +306,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -93.49432, y: 0}
-  m_SizeDelta: {x: -346.9888, y: 0}
+  m_AnchoredPosition: {x: 38.514282, y: 0}
+  m_SizeDelta: {x: -108.5214, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &42173687
 MonoBehaviour:
@@ -363,7 +363,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 10
@@ -481,8 +481,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 308, y: 39}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -341, y: -51}
+  m_SizeDelta: {x: 758.9131, y: 366.4161}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &70982056
 MonoBehaviour:
@@ -504,7 +504,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "Equipe do Projeto:\n\nMaycon Isac Gon\xE7alves da Silva \u2014 Jogos Digitais\n\nMaria
+    Luisa de Brito Virgolino Fontes \u2014 Multim\xEDdia\n\nEmanuella Sophia Viana
+    Guimar\xE3es \u2014 Design Gr\xE1fico\n\nAlana Santos de Melo \u2014 Desenvolvimento
+    de Sistemas\nMateus Moura de Almeida \u2014 Desenvolvimento de Sistemas"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 836f565607ef92c4ba8ed78755f3a808, type: 2}
   m_sharedMaterial: {fileID: 6356709243289588335, guid: 836f565607ef92c4ba8ed78755f3a808, type: 2}
@@ -531,8 +534,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -543,7 +546,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2066,7 +2069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f797d2a52fa51d345a7da24ad9e3d668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  url: https://www.youtube.com/watch?v=y_HY1jZlUP0&list=RDy_HY1jZlUP0&start_radio=1
+  url: https://youtu.be/pP0FcLypfAE
 --- !u!114 &299412549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3206,12 +3209,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -3846,6 +3849,7 @@ RectTransform:
   m_Children:
   - {fileID: 1713835426}
   - {fileID: 1080704808}
+  - {fileID: 613814573}
   m_Father: {fileID: 1981972758}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4443,8 +4447,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -367, y: 39}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 404, y: -56}
+  m_SizeDelta: {x: 623.4917, y: 383.6077}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &601082900
 MonoBehaviour:
@@ -4466,7 +4470,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "Projeto Rivals Arena\n\nInstitui\xE7\xE3o:\nFirjan SENAI Maracan\xE3 \u2014
+    RJ.\n\nAgradecemos a todos que contribu\xEDram direta ou indiretamente para a
+    realiza\xE7\xE3o deste projeto.\n\nRivals Arena \xA9 2026"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 836f565607ef92c4ba8ed78755f3a808, type: 2}
   m_sharedMaterial: {fileID: 6356709243289588335, guid: 836f565607ef92c4ba8ed78755f3a808, type: 2}
@@ -4493,8 +4499,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4505,7 +4511,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -4543,6 +4549,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 601082898}
   m_CullTransparentMesh: 1
+--- !u!1 &613814570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 613814573}
+  - component: {fileID: 613814572}
+  - component: {fileID: 613814571}
+  m_Layer: 0
+  m_Name: NextScreenImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &613814571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613814570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &613814572
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613814570}
+  m_CullTransparentMesh: 1
+--- !u!224 &613814573
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613814570}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 531148879}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &642945319
 GameObject:
   m_ObjectHideFlags: 0
@@ -8119,6 +8197,7 @@ MonoBehaviour:
   menuVisual: {fileID: 1286278813}
   playTransition: {fileID: 1432025356}
   creditsTransition: {fileID: 1432025355}
+  sceneTrasition: {fileID: 1981972756}
 --- !u!4 &1286278811
 Transform:
   m_ObjectHideFlags: 0
@@ -12668,7 +12747,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1981972757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12682,8 +12761,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transitionCanvas: {fileID: 531148882}
-  screenImage: {fileID: 1080704810}
   background: {fileID: 1713835423}
+  screenImage: {fileID: 1080704810}
+  nextScreenImage: {fileID: 613814571}
+  verticalDuration: 0.65
   duration: 0.5
 --- !u!4 &1981972758
 Transform:

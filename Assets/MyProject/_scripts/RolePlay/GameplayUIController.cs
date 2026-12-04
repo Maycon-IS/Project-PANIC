@@ -118,6 +118,7 @@ public class GameplayUIController : MonoBehaviour
         Time.timeScale = 0f;
 
         SetPanel(pausePanel, true);
+        SetCursorVisible(true);
     }
 
     public void ResumeGame()
@@ -129,6 +130,7 @@ public class GameplayUIController : MonoBehaviour
 
         isPaused = false;
         Time.timeScale = 1f;
+        SetCursorVisible(false);
     }
 
     private void HandleHumanEliminated()
@@ -207,9 +209,26 @@ public class GameplayUIController : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
-        Time.timeScale = 1f;
+        if (SceneTransitionManager.Instance != null &&
+            SceneTransitionManager.Instance.IsTransitioning)
+            return;
 
-        SceneManager.LoadScene(menuScene);
+        SetCursorVisible(true);
+        ClearButtonSelection();
+
+        if (SceneTransitionManager.Instance != null)
+        {
+            SceneTransitionManager.Instance.LoadScene(
+                menuScene,
+                SceneTransitionManager.TransitionType.Vertical
+            );
+        }
+        else
+        {
+            Time.timeScale = 1f;
+
+            SceneManager.LoadScene(menuScene);
+        }
     }
 
     public void RestartMatch()
@@ -234,9 +253,15 @@ public class GameplayUIController : MonoBehaviour
         }
     }
 
+    private void SetCursorVisible(bool visible)
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = visible;
+    }
+
     private IEnumerator ShowResultsAfterDeath()
     {
-        // Permite que as animacoes de morte terminem.
+        // Permite concluir as animacoes de morte.
         Time.timeScale = 1f;
 
         yield return null;
@@ -262,13 +287,24 @@ public class GameplayUIController : MonoBehaviour
                 break;
 
             elapsed += Time.deltaTime;
+
             yield return null;
         }
 
-        SetPanel(resultsPanel, true);
-
+        // Congela somente depois da animacao de morte.
+        Time.timeScale = 0f;
+        SetCursorVisible(true);
         ClearButtonSelection();
 
-        Time.timeScale = 0f;
+        // Executa a transicao vertical.
+        if (SceneTransitionManager.Instance != null)
+        {
+            SceneTransitionManager.Instance
+                .ShowPanelVertical(resultsPanel);
+        }
+        else
+        {
+            SetPanel(resultsPanel, true);
+        }
     }
 }

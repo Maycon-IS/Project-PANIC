@@ -38,6 +38,7 @@ public class Menu : MonoBehaviour
     [Header("Transicoes des Paineis")]
     [SerializeField] private PanelPlayTransition playTransition;
     [SerializeField] private PanelCreditsTransition creditsTransition;
+    [SerializeField] private GameObject sceneTrasition;
 
     private readonly Stack<GameObject> historicoPaineis = new Stack<GameObject>();
 
@@ -49,6 +50,9 @@ public class Menu : MonoBehaviour
         InitializationPaneis();
 
         verificationPanels();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     private void Update()
@@ -472,6 +476,7 @@ public class Menu : MonoBehaviour
         logo.SetActive(true);
         rain.SetActive(true);
         rooms.SetActive(true);
+        sceneTrasition.SetActive(true);
 
         painelAtual = gameObjetPE;
         emTransicao = false;

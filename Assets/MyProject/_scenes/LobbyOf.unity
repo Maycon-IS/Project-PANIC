@@ -1336,7 +1336,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &232588377
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5627,6 +5627,90 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4ba9d1b401a453478f4caae34f22aa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1042778834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1042778836}
+  - component: {fileID: 1042778835}
+  m_Layer: 0
+  m_Name: Mouse_25x32
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1042778835
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042778834}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 95dec625179953a4da1bb313c90e8d34, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.25, y: 0.32}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1042778836
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042778834}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 646.2283, y: 55.89618, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1066572186
 GameObject:
   m_ObjectHideFlags: 0
@@ -6929,7 +7013,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 23.1}
-  m_SizeDelta: {x: 310, y: 30.9346}
+  m_SizeDelta: {x: 345.86, y: 30.935}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1295320302
 CanvasRenderer:
@@ -6986,13 +7070,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 22
+  m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 32
+  m_fontStyle: 33
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -7663,7 +7747,7 @@ MonoBehaviour:
   gameplayHUD: {fileID: 232588376}
   matchSpawner: {fileID: 2065807391}
   minAI: 2
-  maxAI: 6
+  maxAI: 4
   aiAmountText: {fileID: 1873609809}
   aiLimitsText: {fileID: 1360169369}
   skins:
@@ -10120,7 +10204,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 23.1}
-  m_SizeDelta: {x: 310, y: 30.9346}
+  m_SizeDelta: {x: 345.86, y: 30.935}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1924445432
 CanvasRenderer:
@@ -10177,13 +10261,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 22
+  m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 32
+  m_fontStyle: 33
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -10699,10 +10783,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d9bf1ac072c6b5409a7e49c521d65b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bombTimer: 5
-  transferImmunity: 0.3
+  bombTimer: 6
+  transferImmunity: 0.4
   reassignDelay: 3
-  transferTimeBonus: 1
+  transferTimeBonus: 0.5
   eliminationsBeforeEvents: 1
 --- !u!4 &2065807390
 Transform:
@@ -10751,7 +10835,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 34646e6ae4c8d5c4da971e6fa4ac924c, type: 2}
   - {fileID: 11400000, guid: 7819c310337a5ff408ac0f3cfeb3430e, type: 2}
   characterParent: {fileID: 142594333}
-  minIA: 6
+  minIA: 4
 --- !u!114 &2065807392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11007,3 +11091,4 @@ SceneRoots:
   - {fileID: 1424853872}
   - {fileID: 149959023}
   - {fileID: 259548303}
+  - {fileID: 1042778836}

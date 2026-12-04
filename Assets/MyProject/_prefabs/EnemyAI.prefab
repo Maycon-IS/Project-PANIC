@@ -140,7 +140,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 10
   m_Sprite: {fileID: -1202778548, guid: 8541c86fbbf78bd48b4b2f98256f20f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -321,9 +321,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc88b31aaa1e9224fa11b471773e5b2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 4
-  jumpForce: 4
-  fallGravityMultiplier: 3
+  moveSpeed: 4.5
+  jumpForce: 8.2
+  fallGravityMultiplier: 2.5
   groundCheck: {fileID: 2929562412640576081}
   groundCheckRadius: 0.1
   groundLayer:
@@ -345,8 +345,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4821060014debb43a9ebd680702d781, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  decisionInterval: 0.3
-  awarenessRadius: 6
+  decisionInterval: 0.08
+  awarenessRadius: 12
   jumpCheckDistance: 0.4
   groundAheadOffset: 0.5
   groundCheckDistance: 1.5
@@ -355,11 +355,23 @@ MonoBehaviour:
     m_Bits: 8
   wanderRadius: 5
   wanderInterval: 3
+  separationRadius: 2.5
+  dangerDistance: 5
+  safeDistance: 7
+  spacingLookAhead: 1.5
+  spacingCommitment: 0.65
   fleeDashDistance: 2
   chaseDashDistance: 3
-  stuckCheckInterval: 1
+  dashTravelDistance: 4
+  stuckCheckInterval: 0.4
   stuckMovementThreshold: 0.3
-  targetBlacklistDuration: 3
+  recoveryDuration: 0.8
+  enableTaunt: 0
+  tauntMinDistance: 3.5
+  tauntDuration: 2
+  currentState: 0
+  fleeCommitment: 1.1
+  jumpCommitment: 0.65
 --- !u!114 &-8955101287324808693
 MonoBehaviour:
   m_ObjectHideFlags: 0

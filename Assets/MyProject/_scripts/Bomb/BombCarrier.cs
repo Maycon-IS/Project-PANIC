@@ -5,7 +5,10 @@ using UnityEngine;
 public class BombCarrier : MonoBehaviour
 {
     [Header("Feedback Visual")]
-    [SerializeField] private float bombAlpha = 0.4f;
+    [SerializeField] private Color bombColor = Color.red;
+
+    [SerializeField, Range(0f, 1f)]
+    private float bombColorIntensity = 0.65f;
 
     public bool HasBomb { get; private set; }
 
@@ -51,9 +54,16 @@ public class BombCarrier : MonoBehaviour
     {
         Color targetColor = normalColor;
 
-        targetColor.a = HasBomb
-            ? bombAlpha
-            : normalColor.a;
+        if (HasBomb)
+        {
+            targetColor = Color.Lerp(
+                normalColor,
+                bombColor,
+                bombColorIntensity
+            );
+        }
+
+        targetColor.a = normalColor.a;
 
         sr.color = targetColor;
     }
