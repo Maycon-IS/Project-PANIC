@@ -18,6 +18,7 @@ public class MatchSpawner : MonoBehaviour
 
     [Header("Organização")]
     [SerializeField] private Transform characterParent;
+    [SerializeField, Range(3, 8)] private int minIA = 6;
 
     private bool isInitializing;
 
@@ -136,7 +137,7 @@ public class MatchSpawner : MonoBehaviour
     }
 
     private List<CharacterSkin> GetAvailableSkins(
-        CharacterSkin selectedSkin)
+    CharacterSkin selectedSkin)
     {
         List<CharacterSkin> result =
             new List<CharacterSkin>();
@@ -197,7 +198,7 @@ public class MatchSpawner : MonoBehaviour
             Mathf.Max(0, validSpawnPoints - 1);
 
         return Mathf.Min(
-            6,
+            minIA,
             Mathf.Min(skinsCount, spawnLimit)
         );
     }
@@ -262,7 +263,10 @@ public class MatchSpawner : MonoBehaviour
 
             success =
                 manager.Phase ==
-                BombManager.MatchPhase.Playing;
+                BombManager.MatchPhase.Playing ||
+
+                manager.Phase ==
+                BombManager.MatchPhase.Intermission;
         }
         else
         {

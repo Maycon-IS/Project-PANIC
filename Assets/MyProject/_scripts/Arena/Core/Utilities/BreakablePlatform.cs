@@ -44,9 +44,13 @@ public class BreakablePlatform
         timer = breakDelay;
     }
 
-    public void Tick(float deltaTime, Color warningColor, float blinkFrequency)
+    public void Tick(
+    float deltaTime,
+    Color warningColor,
+    float blinkFrequency)
     {
-        if (CurrentState != State.Warning) return;
+        if (CurrentState != State.Warning)
+            return;
 
         timer -= deltaTime;
 
@@ -56,8 +60,18 @@ public class BreakablePlatform
             return;
         }
 
-        bool blinkOn = Mathf.Sin(timer * blinkFrequency) > 0f;
-        sprite.color = blinkOn ? warningColor : originalColor;
+        bool blinkOn =
+            Mathf.Sin(timer * blinkFrequency) > 0f;
+
+        Color blinkColor = blinkOn
+            ? warningColor
+            : originalColor;
+
+        blinkColor.a = blinkOn
+            ? originalColor.a * 0.25f
+            : originalColor.a;
+
+        sprite.color = blinkColor;
     }
 
     private void Break()

@@ -10,13 +10,11 @@ public class ButtonRegister : MonoBehaviour
     [Header("Configuracoes dos Botoes")]
     [SerializeField] private Canvas menuCanvas;
     [SerializeField] private string buttonTag = "AniamatterButton";
-    [SerializeField] private float hoverScale = 1.08f;
-    [SerializeField] private float animationSpeed = 10f;
+    [SerializeField, Range(1f, 2f)] private float hoverScale = 1.08f;
+    [SerializeField, Range(0, 20)] private float animationSpeed = 10f;
 
     [Header("Animacao da Cor do Texto")]
-    [SerializeField]
-    private Color hoverTextColor =
-        new Color(0.12f, 0.24f, 0.44f);
+    [SerializeField] private Color hoverTextColor = new Color(0.12f, 0.24f, 0.44f);
 
     [SerializeField] private float textColorSpeed = 10f;
 

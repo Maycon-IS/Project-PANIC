@@ -35,7 +35,8 @@ public class PlayerInputProvider : MonoBehaviour, IInputProvider
     public bool DashPressed() => Input.GetKeyDown(KeyCode.LeftShift) ||
                                  Input.GetKeyDown(KeyCode.DownArrow) ||
                                  Input.GetKeyDown(KeyCode.Q) ||
-                                 Input.GetKeyDown(KeyCode.E);
+                                 Input.GetKeyDown(KeyCode.E) ||
+                                 Input.GetKeyDown(KeyCode.S);
     
 }
 

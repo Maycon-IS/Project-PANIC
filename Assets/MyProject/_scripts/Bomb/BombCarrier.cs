@@ -14,7 +14,7 @@ public class BombCarrier : MonoBehaviour
 
     private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
+        sr = GetComponentInChildren<SpriteRenderer>();
         normalColor = sr.color;
     }
 

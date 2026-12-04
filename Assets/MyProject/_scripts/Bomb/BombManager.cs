@@ -127,9 +127,15 @@ public class BombManager : MonoBehaviour
 
         ArenaEventManager.Instance?.ResetEvents();
 
-        Phase = MatchPhase.Playing;
+        Phase = MatchPhase.Intermission;
 
-        AssignBombToRandomPlayer();
+        delayRemaining = reassignDelay;
+
+        MainGameView.Instance?.UpdateTimeBomb(0f);
+
+        MainGameView.Instance?.UpdateDelayBomb(
+            delayRemaining
+        );
     }
 
     private void Update()

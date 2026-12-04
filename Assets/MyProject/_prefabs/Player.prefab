@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 8326832118969827214}
   - component: {fileID: 6032806593078148692}
   - component: {fileID: 4978143281338107386}
-  - component: {fileID: 8367088030649867607}
   - component: {fileID: 8081455789458716023}
-  - component: {fileID: 7487506330690238609}
   - component: {fileID: 5526295406793494720}
   - component: {fileID: 8785984834349263508}
   - component: {fileID: 7495964523169768834}
+  - component: {fileID: 7487506330690238609}
+  - component: {fileID: 8367088030649867607}
   - component: {fileID: 8882809127294048768}
   m_Layer: 0
   m_Name: Player
@@ -34,8 +34,8 @@ Transform:
   m_GameObject: {fileID: 662653041811746751}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.93, y: 2.35, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1757006010865281780}
@@ -105,19 +105,6 @@ CapsuleCollider2D:
   m_Offset: {x: -0.016626168, y: -0.07774273}
   m_Size: {x: 0.6065441, y: 1.5838916}
   m_Direction: 0
---- !u!114 &8367088030649867607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 662653041811746751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdd908cc464d1f449add2b0fc6e1350f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bombAlpha: 0.4
 --- !u!114 &8081455789458716023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,19 +129,6 @@ MonoBehaviour:
   dashDuration: 0.2
   dashCooldown: 3
   sr: {fileID: 275764130508481323}
---- !u!114 &7487506330690238609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 662653041811746751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dea225d3a8fc2141a9cedbd2c474400, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  deathAnimationTimeout: 3
 --- !u!114 &5526295406793494720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,6 +195,32 @@ MonoBehaviour:
     visualScale: 1.3
     visualOffsetY: 0
     colliderMultiplier: {x: 1, y: 1}
+--- !u!114 &7487506330690238609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662653041811746751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dea225d3a8fc2141a9cedbd2c474400, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deathAnimationTimeout: 3
+--- !u!114 &8367088030649867607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662653041811746751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdd908cc464d1f449add2b0fc6e1350f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bombAlpha: 0.4
 --- !u!114 &8882809127294048768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,7 +408,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -1202778548, guid: 8541c86fbbf78bd48b4b2f98256f20f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

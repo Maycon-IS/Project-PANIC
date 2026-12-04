@@ -17,4 +17,20 @@ public class PlatformStepDetector : MonoBehaviour
             OnPlayerStepped?.Invoke();
     }
 
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        DetectPlayer(other);
+    }
+
+    private void DetectPlayer(Collider2D other)
+    {
+        if (other.isTrigger)
+            return;
+
+        if (other.GetComponentInParent<PlayerController>() != null)
+        {
+            OnPlayerStepped?.Invoke();
+        }
+    }
+
 }

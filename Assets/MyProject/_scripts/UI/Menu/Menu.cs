@@ -29,6 +29,7 @@ public class Menu : MonoBehaviour
 
     [Header("Navegacao")]
     [SerializeField] private KeyCode backKey = KeyCode.Escape;
+    [SerializeField] private KeyCode alternativeBackKey = KeyCode.Tab;
 
     [Header("Gerenciador e Elementos Visuais do Menu")]
     [SerializeField] private GameObject logo;
@@ -335,12 +336,44 @@ public class Menu : MonoBehaviour
 
     public void btPlayOff()
     {
-        SceneManager.LoadScene(sceneNamePlayOff);
+        LoadSceneWithTransition(sceneNamePlayOff);
     }
 
     public void btPlayOn()
     {
-        SceneManager.LoadScene(sceneNamePlayOn);
+        LoadSceneWithTransition(sceneNamePlayOn);
+    }
+
+    private void LoadSceneWithTransition(string sceneName)
+    {
+        if (emTransicao)
+            return;
+
+        if (SceneTransitionManager.Instance != null &&
+            SceneTransitionManager.Instance.IsTransitioning)
+            return;
+
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError("Cena nao encontrada: " + sceneName);
+            return;
+        }
+
+        ClearButtonSelection();
+
+        emTransicao = true;
+
+        if (SceneTransitionManager.Instance != null)
+        {
+            SceneTransitionManager.Instance.LoadScene(
+                sceneName,
+                SceneTransitionManager.TransitionType.Scale
+            );
+        }
+        else
+        {
+            SceneManager.LoadScene(sceneName);
+        }
     }
 
     public void btSettings()
@@ -389,7 +422,7 @@ public class Menu : MonoBehaviour
     // CONTROLE DO TECLADO
     private void InputCanPress()
     {
-        if (Input.GetKeyDown(backKey))
+        if (Input.GetKeyDown(backKey) || Input.GetKeyDown(alternativeBackKey))
         {
             BackPanel();
             return;

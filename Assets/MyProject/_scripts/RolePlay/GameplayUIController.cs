@@ -1,6 +1,8 @@
 
 using TMPro;
 using UnityEngine;
+using System.Collections;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class GameplayUIController : MonoBehaviour
@@ -10,9 +12,13 @@ public class GameplayUIController : MonoBehaviour
     [SerializeField] private GameObject eliminationPrompt;
     [SerializeField] private GameObject resultsPanel;
 
+    [Header("Vitoria e Derrota")]
+    [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private GameObject defeatPanel;
+
     [Header("Eliminação")]
     [SerializeField] private TMP_Text eliminationTimerText;
-    [SerializeField] private float eliminationPromptDuration = 3f;
+    //[SerializeField] private float eliminationPromptDuration = 3f;
 
     [Header("Resultados")]
     [SerializeField] private TMP_Text resultTitleText;
@@ -63,7 +69,8 @@ public class GameplayUIController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) ||
+        Input.GetKeyDown(KeyCode.Tab))
             HandleEscape();
 
         UpdateEliminationPrompt();
@@ -129,13 +136,7 @@ public class GameplayUIController : MonoBehaviour
         if (isShowingResults)
             return;
 
-        eliminationPromptActive = true;
-        eliminationPromptRemaining =
-            eliminationPromptDuration;
-
-        SetPanel(eliminationPrompt, true);
-
-        UpdateEliminationTimerText();
+        BombManager.Instance?.EndMatchEarly();
     }
 
     private void UpdateEliminationPrompt()
@@ -181,56 +182,27 @@ public class GameplayUIController : MonoBehaviour
 
     private void HandleMatchEnded(BombCarrier winner)
     {
+        if (isShowingResults)
+            return;
+
         isShowingResults = true;
         eliminationPromptActive = false;
         isPaused = false;
 
+        // Fecha os outros paineis.
         SetPanel(pausePanel, false);
         SetPanel(eliminationPrompt, false);
 
-        if (resultTitleText != null)
-        {
-            resultTitleText.text =
-                winner != null
-                    ? "FIM DE PARTIDA"
-                    : "PARTIDA ENCERRADA";
-        }
+        // Verifica se o vencedor e o jogador humano.
+        bool playerWon =
+            winner != null &&
+            winner.GetComponent<PlayerInputProvider>() != null;
 
-        if (winnerText != null)
-        {
-            winnerText.text =
-                winner != null
-                    ? winner.name + " VENCEU!"
-                    : "SEM VENCEDOR";
-        }
+        // Exibe o resultado correspondente.
+        SetPanel(victoryPanel, playerWon);
+        SetPanel(defeatPanel, !playerWon);
 
-        BombManager bombManager =
-            BombManager.Instance;
-
-        ArenaEventManager arenaManager =
-            ArenaEventManager.Instance;
-
-        if (totalRoundsText != null)
-        {
-            totalRoundsText.text =
-                "RODADAS: " +
-                (bombManager != null
-                    ? bombManager.RoundCount
-                    : 0);
-        }
-
-        if (totalEventsText != null)
-        {
-            totalEventsText.text =
-                "EVENTOS: " +
-                (arenaManager != null
-                    ? arenaManager.ActivatedEventCount
-                    : 0);
-        }
-
-        SetPanel(resultsPanel, true);
-
-        Time.timeScale = 0f;
+        StartCoroutine(ShowResultsAfterDeath());
     }
 
     public void ReturnToMainMenu()
@@ -252,5 +224,51 @@ public class GameplayUIController : MonoBehaviour
     {
         if (panel != null)
             panel.SetActive(active);
+    }
+
+    public void ClearButtonSelection()
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    private IEnumerator ShowResultsAfterDeath()
+    {
+        // Permite que as animacoes de morte terminem.
+        Time.timeScale = 1f;
+
+        yield return null;
+
+        float elapsed = 0f;
+
+        while (elapsed < 3.5f)
+        {
+            bool waitingForDeath = false;
+
+            foreach (PlayerElimination player in
+                     FindObjectsOfType<PlayerElimination>())
+            {
+                if (player.IsDead &&
+                    player.gameObject.activeInHierarchy)
+                {
+                    waitingForDeath = true;
+                    break;
+                }
+            }
+
+            if (!waitingForDeath)
+                break;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        SetPanel(resultsPanel, true);
+
+        ClearButtonSelection();
+
+        Time.timeScale = 0f;
     }
 }

@@ -19,6 +19,7 @@ public class OfflineLobbyController : MonoBehaviour
     [SerializeField] private int minAI = 2;
     [SerializeField] private int maxAI = 8;
     [SerializeField] private TMP_Text aiAmountText;
+    [SerializeField] private TMP_Text aiLimitsText;
 
     [Header("Selecao de Skin")]
     [SerializeField] private List<CharacterSkin> skins;
@@ -41,7 +42,7 @@ public class OfflineLobbyController : MonoBehaviour
 
     private int aiAmount;
     private int selectedSkinIndex;
-
+    private int currentMaxAI;
     private bool isStarting;
 
     private void Start()
@@ -61,18 +62,20 @@ public class OfflineLobbyController : MonoBehaviour
 
         GenerateSkinCards();
 
-        UpdateAIText();
+        //UpdateAIText();
         UpdateSkinPreview();
+        RefreshAILimit();
     }
 
     public void IncreaseAI()
     {
-        if (isStarting) return;
+        if (isStarting || currentMaxAI < minAI)
+            return;
 
         aiAmount = Mathf.Clamp(
             aiAmount + 1,
             minAI,
-            maxAI
+            currentMaxAI
         );
 
         ClearButtonSelection();
@@ -81,12 +84,13 @@ public class OfflineLobbyController : MonoBehaviour
 
     public void DecreaseAI()
     {
-        if (isStarting) return;
+        if (isStarting || currentMaxAI < minAI)
+            return;
 
         aiAmount = Mathf.Clamp(
             aiAmount - 1,
             minAI,
-            maxAI
+            currentMaxAI
         );
 
         ClearButtonSelection();
@@ -120,16 +124,38 @@ public class OfflineLobbyController : MonoBehaviour
 
     private void UpdateAIText()
     {
+        bool canStart =
+            !isStarting &&
+            currentMaxAI >= minAI &&
+            aiAmount >= minAI &&
+            aiAmount <= currentMaxAI;
+
         if (aiAmountText != null)
             aiAmountText.text = aiAmount.ToString();
 
+        if (aiLimitsText != null)
+        {
+            aiLimitsText.text =
+                currentMaxAI >= minAI
+                ? "Min. " + minAI +
+                  " | Max. " + currentMaxAI + " IAs"
+                : "Skins ou spawns insuficientes";
+        }
+
         if (increaseAIButton != null)
+        {
             increaseAIButton.interactable =
-                !isStarting && aiAmount < maxAI;
+                canStart && aiAmount < currentMaxAI;
+        }
 
         if (decreaseAIButton != null)
+        {
             decreaseAIButton.interactable =
-                !isStarting && aiAmount > minAI;
+                canStart && aiAmount > minAI;
+        }
+
+        if (startGameButton != null)
+            startGameButton.interactable = canStart;
     }
 
     private void UpdateSkinPreview()
@@ -151,6 +177,7 @@ public class OfflineLobbyController : MonoBehaviour
         if (skinNameText != null)
             skinNameText.text = skin.skinName;
 
+        RefreshAILimit();
         UpdateSkinSelection();
     }
 
@@ -220,10 +247,57 @@ public class OfflineLobbyController : MonoBehaviour
         }
     }
 
+    private void RefreshAILimit()
+    {
+        currentMaxAI = 0;
+
+        if (matchSpawner != null &&
+            skins != null &&
+            selectedSkinIndex >= 0 &&
+            selectedSkinIndex < skins.Count)
+        {
+            CharacterSkin selectedSkin =
+                skins[selectedSkinIndex];
+
+            currentMaxAI = Mathf.Min(
+                maxAI,
+                matchSpawner.GetMaxAIAmount(selectedSkin)
+            );
+        }
+
+        if (currentMaxAI >= minAI)
+        {
+            aiAmount = Mathf.Clamp(
+                aiAmount,
+                minAI,
+                currentMaxAI
+            );
+        }
+        else
+        {
+            aiAmount = currentMaxAI;
+        }
+
+        UpdateAIText();
+    }
+
     public void StartGame()
     {
         if (isStarting)
             return;
+
+        RefreshAILimit();
+
+        if (currentMaxAI < minAI ||
+            aiAmount < minAI ||
+            aiAmount > currentMaxAI)
+        {
+            Debug.LogWarning(
+                "Quantidade de adversarios invalida."
+            );
+
+            return;
+        }
 
         if (skins.Count == 0 ||
             selectedSkinIndex >= skins.Count)
@@ -256,9 +330,7 @@ public class OfflineLobbyController : MonoBehaviour
         if (started)
         {
             isStarting = true;
-
-            if (startGameButton != null)
-                startGameButton.interactable = false;
+            UpdateAIText();
         }
 
         ClearButtonSelection();
@@ -273,9 +345,8 @@ public class OfflineLobbyController : MonoBehaviour
             Debug.LogError(
                 "N�o foi poss�vel iniciar a partida."
             );
-
-            if (startGameButton != null)
-                startGameButton.interactable = true;
+            
+            RefreshAILimit();
 
             return;
         }
